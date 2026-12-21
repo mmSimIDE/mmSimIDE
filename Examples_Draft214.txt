@@ -1,0 +1,18 @@
+OSCILLOSCOPE EXAMPLE  (Examples\oscilloscope.bas)
+
+A two channel touch-screen oscilloscope with its own two channel waveform
+generator, for an ILI9341 320 x 240 panel.
+
+* CH1 is GP26 and CH2 is GP27, 0 to 3.3 V.
+* Timebases from 100 us to 1 s a division. The slow ones (50 ms and up) roll
+  across the screen as the signal comes in.
+* Auto, Normal and Single trigger, with a choice of level, source and edge.
+* Shows peak-to-peak volts, average and frequency for each channel.
+* The generator plays sine, square, triangle, saw, falling ramp, staircase,
+  pulse or noise on the audio pins.
+* Works by touch or from the keyboard.
+
+In mmSimIDE, open Window > Modules > Signal Generator to feed waves, a WAV
+file or the program's own sound into the scope. On a real Pico, wire your
+signal to GP26 / GP27. The OPTIONs it needs are at the top of the file.
+

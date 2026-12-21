@@ -1,0 +1,15 @@
+TESTS FOLDER
+
+The tests are now sorted into subfolders by type, so they are easier to find:
+
+  CSUB                Interpreter
+  Debugger            Motion and Astro
+  Devices             Pins and Timing
+  Display             Serial
+  Files and Storage   Sound
+  Graphics            WiFi
+  Input               
+
+If you are updating an older copy, delete the old Tests folder before you
+unzip, or you will have the old unsorted files as well as the new ones. Save
+any tests of your own first.
