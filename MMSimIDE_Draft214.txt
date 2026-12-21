@@ -1,0 +1,25 @@
+mmSimIDE 1.2 (Draft 214)
+
+Ver 1.2 with bug fixes, new functions and some cosmetic changes.
+
+* CSUBs run in the simulator. Compiled CSUBs now run in a built-in ARM emulator on both RP2040 and RP2350, with no Pico needed. They can use GPIO, timers, UART, SPI, I2C, ADC, PWM, PIO and DMA, as well as background millisecond and pin-interrupt routines. Ctrl-C stops a runaway CSUB.
+
+* Run CSUBs on a real Pico. If you'd rather, CSUBs can run on a Pico plugged in over USB.
+
+* Signal Generator. A new module (Window > Modules) feeds test signals into the analogue pins: sine, square, triangle, saw, reverse saw, staircase, pulse and noise, from 0.1 Hz to 20 kHz. It can also wire the audio output back to the analogue pins, or play in a WAV file or the PC's microphone.
+
+* Oscilloscope example. A two-channel touch-screen scope, oscilloscope.bas, that shows the Signal Generator's waves or the program's own sound.
+
+* Search for Picos. A new Simulate menu item finds every Pico connected, with its firmware and version.
+
+* Real serial ports. COM1 and COM2 can be connected to a PC COM port, such as a USB-to-TTL adapter, to talk to real hardware.
+
+* Printing. Print with a preview, print just the selection, print the variable list, and set margins, headers, page numbers and colours.
+
+* Lower CPU use. mmSimIDE now sits at under 1% CPU while idle.
+
+* Fixes and tidy-ups: a Hex mode in the Serial Terminal, OPTIONs taking effect straight away and listed in the console as they are set, Flash_Nuke clearing everything, fixes for "already declared" on a second Run and "PLOT is not declared" with LINE PLOT, and no needless horizontal scroll bar.
+
+* New help page: CSUBs and Real Hardware.
+
+Windows x64 only.
