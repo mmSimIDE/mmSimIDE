@@ -1,0 +1,9 @@
+Linked example: Slot Cars
+A six-lane race controller on two Picos. The track Pico times the cars and switches the lane power. The race Pico runs an HDMI screen and a USB keypad.
+
+* Practice, qualifying with lane picks, single races, and team races with lane changes
+* A fair random lane draw, or your own rotation and lane colours
+* Track calls on any key, jumped starts, pit stops, driver changes and stewards' penalties
+* Results saved to a file, and a race can carry on after a power cut
+
+Try it without a track: open the Slot Cars project, run it, and press + on the practice screen for six demo cars

@@ -1,0 +1,12 @@
+The new tests
+Each link test is a pair of programs, one for each Pico.
+
+* Wired Blink: a switch on each Pico lights the LED on the other.
+* Serial Chat: each Pico asks the other to switch its LED, and gets a reply once it's done.
+* I2C Temperature: one Pico reads the other's temperature and switch over I2C.
+* PWM Frequency: a knob sets a square wave, and the other Pico counts it.
+* Analogue Voltage: a knob sets a PWM level, and the other Pico reads it as a voltage.
+* IR Remote: one Pico sends remote control codes, and the other prints them.
+* WiFi Switches: like Serial Chat, but over WiFi with no wires.
+* WiFi Web Server: one Pico serves its temperature as a web page, and the other reads it.
+* GUI controls test: checks the GUI commands on a single Pico with an ILI9341 panel.

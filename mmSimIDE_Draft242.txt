@@ -1,0 +1,67 @@
+mmSimIDE 2.0 - what's new since the last public version
+=======================================================
+
+LINKING TWO COPIES
+- Start mmSimIDE twice and the second offers to link to the first: one becomes the MASTER, the other the
+  SLAVE (orange windows, titles start with [MASTER] / [SLAVE]). Closing the master closes the slave too.
+- Linked copies work as one: Run, Pause, Break, Stop, Step, Trace, Reset and Ctrl+C in one copy do the same
+  in the other. An error in either program stops both, and the other copy's console says why.
+- Link Wires (Simulate menu): join a pin on one Pico to a pin on the other, as real wires with the grounds
+  joined. They carry:
+    - on / off levels, and the interrupts they trigger
+    - serial (COM TX to COM RX, at matching baud rates)
+    - I2C (SDA to SDA, SCL to SCL: one program is the I2C master, the other an I2C SLAVE)
+    - PWM, counted by FIN / PIN / CIN or read by an AIN pin as a smoothed voltage
+    - IR SEND to an IR receiver
+- WiFi (WebMite boards): linked Picos share one network (192.168.1.42 and .43) and can reach each other
+  over UDP, TCP, ping and web servers. The slave's web server and Telnet are on PC ports 8081 and 2324.
+- Each copy has its own flash, settings and theme.
+- Projects for a linked pair: File > Project > Save Project keeps both programs, both A: drives, the wires
+  and settings in one folder. Opening it starts both copies, already linked.
+- Ready-made link examples in New Tests\Link Tests: Wired Blink, Serial Chat, I2C Temperature,
+  WiFi Switches, WiFi Web Server, PWM Frequency, Analogue Voltage, IR Remote, Slot Cars.
+- SPI and 1-Wire between copies aren't possible: MMBasic can only be the master on those.
+
+UPDATE A REAL PICO'S FIRMWARE (Tools menu)
+- Pick the Pico's port: it is asked for its board and MMBasic version, shown beside the UF2 file you choose.
+- The UF2 is checked first. A file for the other chip (RP2040 / RP2350) is refused; a different board
+  variant (e.g. PicoMite -> PicoMiteVGA) gets a warning, as it erases the Pico's options, program and A:.
+- Back Up: options, the program, flash slots, the library and every file on A: go to a dated folder on
+  the PC. Not covered (and it says so): VAR SAVE variables, PSRAM, the WiFi password, Bluetooth pairings,
+  the RTC time. Drive B: (SD card) isn't touched by an update.
+- Update: asks you to confirm, puts the Pico in BOOTSEL by itself (or tells you how to by hand), writes
+  only to a real Pico boot drive, shows progress, waits for the Pico to come back and shows the old and new
+  versions. Then Restore puts back what you tick.
+- Not yet tried on real hardware, so please report how they go:
+    - updating a Pico put into BOOTSEL by hand
+    - updating to a different variant of the same chip (which erases it), then restoring
+    - two Picos in BOOTSEL at the same time
+  Try those on a spare Pico.
+
+EDITING AND THE WINDOW
+- Project pane (top right): the program's files and its SUBs / FUNCTIONs; click one to go there. The
+  line jumped to is highlighted.
+- View > Right Pane Options: choose which panes show (Project, Pico, Variables, Pins In Use, Watch).
+- Go to Definition (F12), Go Back (Alt+Left), Go to Line (Ctrl+G), all in the Edit menu.
+- F1 on a command opens its own help page, in mmSimIDE's own Help window.
+- Themes (Options > Code Appearance): 14 built-in ones, plus Save As / Delete for themes of your own.
+  Title bar words switch between black and white to stay readable.
+- Compact Pico view: a slim board with arrows for inputs and outputs. The Waveshare RP2350B has Top and
+  Bottom Board View tabs.
+- Reset button on the Pico picture (and Simulate > Reset Pico).
+- Pin names: CONST names used with SETPIN show on the Pico picture, also while running.
+- Watch / Variables: double-click to change a value while paused.
+- Crash recovery: unsaved work is kept about once a minute and offered back after a crash or power cut.
+- Starts behind a short splash screen, then a welcome screen.
+
+RUNNING PROGRAMS
+- Simulate > Set Up Options: the OPTION / SETPIN / GUI CALIBRATE lines from a program's opening comments,
+  ticked, typed in for you. Run offers it once when a program's options aren't set. Programs with several
+  panels on one SPI bus are also asked for the panels' CS pins.
+- Code window right-click > Send to Console types the selected lines.
+- Stopped at a breakpoint, the Pico's clock stops too, so timers and SETTICK carry on where they were.
+- OPTION HEARTBEAT works.
+- CALL "name" is checked properly.
+- SETPIN's PWM channel names are no longer flagged as undeclared variables.
+- The Display window no longer flickers on busy graphics.
+- WiFi Sim window: a Connect / Disconnect button, with the connection shown in green or red.
